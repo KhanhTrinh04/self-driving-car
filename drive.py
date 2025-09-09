@@ -33,7 +33,7 @@ model = None
 # HELPER FUNCTIONS
 # ==============================
 def send_control(steering_angle, throttle):
-    print(f"➡️ Emit steer → Steering: {steering_angle:.4f}, Throttle: {throttle:.4f}")
+    print(f"Emit steer → Steering: {steering_angle:.4f}, Throttle: {throttle:.4f}")
     try:
         sio.emit("steer", data={
             "steering_angle": str(steering_angle),
@@ -104,11 +104,11 @@ def catch_all(event, sid, data=None):
             if "speed" in parsed and "image" in parsed:
                 handle_data(sid, parsed)
         except Exception as e:
-            print("⚠️ Could not parse:", e)
+            print("Could not parse:", e)
 
 @sio.on("connect")
 def connect(sid, environ):
-    print("✅ Simulator connected!", sid)
+    print("Simulator connected!", sid)
     send_control(0.0, 0.3)  # test
 
 @sio.on("disconnect")
@@ -124,7 +124,7 @@ if __name__ == "__main__":
 
     print("Loading model...")
     model = load_model(MODEL_PATH, custom_objects={'Normalize': Normalize})
-    print("✅ Loaded model:", MODEL_PATH)
+    print("Loaded model:", MODEL_PATH)
 
-    print("🚀 Server started on port 4567, waiting for simulator...")
+    print("✅ Server started on port 4567, waiting for simulator...")
     eventlet.wsgi.server(eventlet.listen(("", 4567)), application)
